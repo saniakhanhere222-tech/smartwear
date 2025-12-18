@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" >
+<meta name="description" content="Shop premium kids clothing in Pakistan for toddlers, boys & girls (ages 0–14). Discover trendy, comfortable kidswear at Smartwear online & in-store.">
+<!-- ----bootstrap cdn---- -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- Bootstrap Icons (for the social icons) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<!-- ---fontawsome cdn --- -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- ----js--- -->
+<script src="script.js"></script>
+<title>Premium Kids Clothing & Fashion </title>
+<style>
+body{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: quicksand;
+}
+
+.hero{
+  width: 100%;
+  height: 100vh;
+  background: #cfcdcd;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: 
+  "content image";
+  align-items: center;
+  gap: 40px;
+
+}
+
+.content {
+  grid-area: content;
+}
+
+.hero-img {
+  grid-area: image;
+  }
+
+/* ------------------ TEXT ------------------ */
+.content{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 20px;
+}
+
+.content h1{
+  font-size: clamp(3rem, 4.2vw,5rem);
+  font-weight: 800;
+  color: #383737;
+}
+.content h1 span{
+  font-size: clamp(1rem, 1.4vw,2rem) ;
+  color: rgb(85, 84, 84);
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
+.content h2{
+  font-size: 1rem;
+  color: #333;
+  font-weight: 500;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  font-family: 'Dancing Script', cursive;
+}
+.content p{
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+}
+.content p strong{
+  color: rgb(230, 153, 12);
+}
+/* ------------------ IMAGE ------------------ */
+.hero-img{
+  margin: 0 auto;
+  width: 550px;
+  max-width:650px;
+ 
+}
+.hero-img img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50% 50% 0 0;
+  box-shadow: rgba(0,0,0,0.25) 0 5px 15px;
+}
+.hero-img .carousel-inner{
+  width: 100%;
+  height: 90vh;
+}
+
+/* ------------------ CTA BUTTON ------------------ */
+.hero-btn{
+  margin-top: 14px;
+  padding: 8px 22px;
+  background: rgb(255, 166, 32);
+  border: none;
+  transition: 0.3s;
+  min-width: 140px;
+  width: auto;
+  display: inline-block;
+  max-width: fit-content;
+  border-radius:4px ;
+}
+
+.hero-btn:hover{
+  transform: translateY(-5px);
+  background: rgb(211, 146, 48);
+}
+
+.hero-btn a{
+  color: white;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  display: inline-block;
+}
+/* -----BOOTSTRAP CAROUSEL INSIDE .HERO-IMG---- */
+.carousel-item {
+  height: 100%;
+  width: 100%;
+  position: relative;
+ 
+}
+
+
+.hero-img .carousel-item img {
+  display: block;
+  object-fit: cover;
+  height: 100%; 
+  width: 100%;
+  
+}
+.hero-img .carousel-item::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%; /* <-- required */
+  height: 30%;   
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+  pointer-events: none;    
+  z-index: 2;            
+  transition: transform 0.6s ease;
+}
+
+#input-box:focus {
+  border-color: white;      
+  box-shadow: 0 0 0 0.2rem rgba(255,255,255,0.25); 
+  outline: 2px transparent;           
+  background-color: #1a1a1a; 
+  color: white;            
+}
+.carousel-caption {
+  position: absolute; /* built-in feature within bootstrap class, just keeping for safety */
+  z-index: 3;         /* index above overlay */
+  bottom: 8%;       
+  left: 5%;
+  right: 5%;
+  text-align: left;
+}
+
+.carousel-caption h5,
+.carousel-caption p {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: 0.6s ease;
+  z-index: 0;
+  color: rgb(218, 218, 218);
+}
+.carousel-caption h5{
+  color: #3d3d3d;
+  font-weight: 700;
+  background-color: rgba(255, 166, 0, 0.719);
+  display: inline-block;
+  padding: 0 10px;
+}
+.carousel-caption p {
+  background-color: #38373785;
+  padding: 0 10px;
+}
+.carousel-item.active h5,
+.carousel-item.active p {
+  opacity: 1;
+  transform:translateY(0) ;
+  z-index: 2;
+}
+.carousel-indicators button.active{
+  background-color: orange;
+}
+.carousel-control-prev span,
+.carousel-control-next span{
+  background-color: #080808;
+}
+
+
+/* ---------- browse by age category(grid cards)------- */
+
+.card-grid-container{
+  padding: 100px 40px;
+  height: fit-content;
+  width: 100%;
+  background: url(images/lightvectorbackground.png);
+  display: grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+  gap:40px;
+}
+
+.card{
+  width: 100%;
+  height: 100%;
+  background: rgb(245, 242, 242);
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px,
+  rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  border: none;
+  overflow: hidden;
+  transition: 0.4s ease;
+
+}
+.img-container{
+  width: 100%;
+  height: 380px;
+}
+
+.img-container img{
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 10px;
+  transition:0.3s ease-in;
+}
+.card-content{
+  padding: 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; 
+  text-align: center;
+  transition: 0.4s ease;
+}
+
+
+.card:hover{
+  color:#fcfcfc;
+  background: #121212;
+}
+.card:hover h2 {
+  color: #fcfcfc;
+}
+
+.card-content h2{
+  color: rgb(48, 47, 47);
+  font-weight: 600;
+  margin-bottom: 20px;
+  transition: 0.4s ease;
+}
+
+.card-btn{
+  padding: 8px 20px;
+  background:rgb(255, 166, 32);
+  border: none;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  transition: 0.3s ease;
+}
+.card-btn a{
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: azure;
+  text-decoration: none;
+}
+
+.card-btn:hover{
+  background:rgb(211, 146, 48);
+}
+
+/* -----horizontal info cards section below hero section----  */
+.info-container{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 40px 20px;
+  background-color: #555;
+
+}
+.info-container .info-card{
+  background: none;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  justify-content:flex-start;
+  align-items:flex-start;
+
+}
+.info-container .info-card .card-img{
+  color: rgb(133, 129, 129);
+  width: 120px;
+  flex-shrink: 0;
+  height: auto;
+  margin: auto; 
+}
+.card-body{
+  flex-grow: 1;
+
+}
+.info-container .info-card .card-img i{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 5rem;
+  transition: 0.3s ease-in-out;
+}
+
+.info-card:hover i{
+  color: white;
+  transform: scale(1.2);
+}
+
+.card-title{
+  font-size: 1.5rem;
+  color: #fcfcfc;
+  margin-top: 10px;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.card-title::after{
+  content:"";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100px;
+  background-color:orange;
+  height: 4px;
+}
+
+.card-text{
+  font-size: 1rem;
+  color: rgb(221, 221, 221);
+  margin-top: 6px;
+}
+/* ============ top-seller product cards ============ */
+.product-cards-section {
+  padding: 70px 60px;
+  width: 100%;
+  height: fit-content;
+  background-color: #555;
+  position: relative;
+}
+
+.product-content h2 {
+  color: white;
+  text-align: center;
+  font-size: 3rem;
+}
+
+.product-content p {
+  color: lightgray;
+  text-align: center;
+  font-size: 1.2rem;
+  margin-top: 8px;
+  margin-bottom: 40px;
+}
+
+/* ============ CUSTOM CAROUSEL STRUCTURE - DESKTOP (4 CARDS) ============ */
+.carousel-container {
+  margin: auto ;
+  padding: 0 30px 0 30px;
+  overflow: hidden;
+  position: relative;
+
+}
+
+.carousel-track {
+  width: 100%;
+
+}
+.card-row {
+  display: flex; /*  Flexbox enables horizontal layout of carousel cards */
+  transition: transform 0.5s ease-in-out; 
+  margin-left:-24px; 
+  gap: 14px; /*  ths fap applies on .card-column inside this row */ 
+}
+.card-column {/* given flex basis and stretch to cards in desktop*/
+  flex: 0 0 25%; /* Takes exactly 1/4 of the available width  Width is 25% */
+  max-width: 25%;
+  padding: 0; 
+  display: flex; /* Ensures card fills the column height */
+  height: auto; 
+}
+
+/* ============ PRODUCT CARD ============ */
+.product-card-content {
+  background: rgb(240, 255, 247);
+  border-radius: 14px;
+  box-shadow: var(--box-shadow);
+  transition: transform 0.5s, box-shadow 0.5s;
+  position: relative;
+  border: 1px solid gray;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  text-align: center;
+  min-height: 400px; /* Use min-height to ensure consistency,make no use of using max-height to allow flex-grow */
+  flex-grow: 1; /* Card takes full height of the column */
+  width: 100%;
+  overflow: hidden; /* Changed from visible to hidden for border-radius on images */
+}
+
+.product-img {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.product-card-content img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+  filter: brightness(100%);
+  display: block;
+}
+.product-card-content p {
+  font-size: 1.1rem;
+  color: gray;
+  margin-top: 12px;
+}
+.product-card-content h4 {
+  font-weight: 600; 
+  font-size: 1.7rem;
+  color: #333;
+  padding: 2px;
+}
+.starlinks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  color: gold;
+  font-size: 1.4rem;
+}
+
+.product-card-content .card-btn {
+  margin-top: auto; /* Pushes button to the bottom */
+  width: 100%;
+  height: 2.5rem;
+  font-size: 1rem;
+  padding: 4px 10px;
+  border-radius: 0 0 14px 14px; /* Adjusted to match card border-radius */
+  background-color: #333;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.card-grid-container .card:hover img{
+  box-shadow:inset 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.product-card-content:hover img{
+  transform: scale(1.08);
+}
+.product-card-content:hover,
+.card-grid-container .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+.product-card-content .card-btn:hover{
+background-color: #555;
+}
+
+/* ============ CONTROLS & CTA ============ */
+
+.carousel-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 46px;
+  height: 46px;
+  background-color: rgba(112, 112, 112, 0.514);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.carousel-control i {
+  color: #fff;
+  font-size: 1.4rem;
+}
+.prev-btn {
+left: 10px;
+}
+.next-btn {
+right: 7px;
+}
+
+.carousel-control:hover {
+  background-color:rgba(128, 128, 128, 0.233);
+  transform: translateY(-50%) scale(1.05);
+}
+.product-cta-btn {
+  align-items: center;
+  background-color: transparent;
+  border: 2px solid #adadad;
+  color: #bebebe;
+  cursor: pointer;
+  display: block;
+  font-size: 1.4rem;
+  padding: 8px 40px;
+  text-align: center;
+  transition: all .3s;
+  margin: 20px auto;
+  border-radius: 10px;
+}
+
+.product-cta-btn:hover {
+  border-color: gray;
+  color: white;
+  box-shadow: var(--box-shadow);
+  font-weight: 700;
+}
+footer ul li a:hover{
+text-decoration: underline;
+color: white;
+}
+
+/* =================================================================
+MOBILE STYLES - 2 CARDS ACROSS
+================================================================= */
+@media (max-width: 767px) {
+
+.card-column {
+/* MOBILE (2 cards across): Width is 50% */
+flex: 0 0 50%; /* Takes exactly 1/2 of the available width */
+max-width: 50%;
+padding: 0 5px; /* Tighter gutter space */
+}
+
+.card-row {
+margin: 0 -5px; /* Adjust margin to match tighter card-column padding */
+}
+
+/* Tighten the main container on small screens */
+.carousel-container {
+padding: 0 10px;
+}
+
+/* Reduce card height and image size */
+.product-card-content {
+min-height: 280px;
+gap: 8px; /* Reduce gap between elements */
+}
+.product-img {
+height: 140px;
+}
+
+/* Shrink fonts to fit in the small space */
+.product-card-content h4 { font-size: 1.2rem; }
+.product-card-content p { 
+font-size: 0.85rem; 
+margin-top: 5px;
+/* Line clamping is helpful here to prevent height differences */
+display: -webkit-box;
+-webkit-line-clamp: 2; 
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+.starlinks { font-size: 1rem; }
+.product-card-content .card-btn { height: 2.2rem; font-size: 0.9rem; }
+
+
+}
+@media (max-width: 430px){
+
+  /* Hero height auto on small screens*/
+  .hero{
+    height: auto;
+    padding: 14px;
+  }
+
+  /* Removing desktop width logic */
+  .hero-img{
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Give carousel a REAL height */
+  .hero-img .carousel-inner{
+    height: 320px; /* 🔥 key line */
+  }
+
+  /* Make carousel items obey parent */
+  .hero-img .carousel-item{
+    height: 100%;
+  }
+
+  /* Image fills safely */
+  .hero-img .carousel-item img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* ============================================================
+TABLET – Medium Screens (992px)
+============================================================ */
+@media (max-width: 992px){
+
+/* Stack first CONTENT then IMAGE */
+.hero{
+grid-template-columns: 1fr;
+grid-template-areas:
+"content"
+"image";
+padding: 30px 20px;
+min-height: auto;
+}
+
+.content{
+text-align: center;
+align-items: center;
+padding: 0;
+}
+
+.hero-img{
+max-width: 420px;
+margin: 0 auto;
+}
+
+/* Prevent image stretch INSIDE carousel */
+.hero-img .carousel-inner{
+height: auto !important;
+}
+
+.hero-img .carousel-inner img{
+width: 100%;
+height: auto;
+object-fit: contain;
+}
+}
+
+</style>
+</head>
+
+<body>
+<header>
+  <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+    <div class="container-fluid ">
+    <img src="images/seowebsitelogo.png" alt="smartwear brand logo" width="50" height="50" class="d-inline-block align-text-top ">
+    <a class="navbar-brand" href="#">Smartwear</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+    </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto me-2 mb-2 mb-lg-0 d-flex gap-3">
+        <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+        <a class="nav-link" href="#">Contact</a>
+        </li>
+        <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Categories
+        </a></li>
+        </ul>
+
+        <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+        </ul>
+   
+        <form class="d-flex align-items-center" role="search">
+          <input class="form-control form-control-sm me-2 " id="input-box" type="search" placeholder="Search"/>
+          <button class="btn btn-sm btn-outline-warning m-auto pe-4 ps-4" type="submit" id="search-btn">Search</button>
+        </form>
+
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+  <div class="content">
+    <h1><span>Premium </span><br>Kids Clothing | Smartwear</h1>
+    <h2>Fashionable Outfits for toddlers, teen boys & girls.</h2>
+    <p>Shop Online or at our 35+ <strong>Stores for kids clothing</strong> from 0-14 Years. Our clothes are made for comfort, inspired by joy, and in line with the latest trends, worldwide and across Pakistan.</p>
+    <button class="hero-btn"><a href="#">Show collection</a></button>
+  </div>
+
+  <div class="hero-img">
+    <div id="carouselExampleDark" class="carousel carousel-dark slide carousel-fade" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active" data-bs-interval="8000">
+           <img src="images/babybackimg.avif" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+              <h5 >Comfortable toddlers wear</h5>
+              <p>Shop comfy and <strong>trendy baby sweeters</strong>,<strong> jumpsuits </strong>and regular <strong>pure cottom wears</strong></p>
+            </div>
+          </div>
+
+        <div class="carousel-item" data-bs-interval="8000">
+        <img src="images/girlssweeter-heroimg.avif" class="d-block w-100" alt="...">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Teen girls wear</h5>
+            <p><strong>Fahionable teen girls outfits for every occasion </strong>, trendy and stylish girls wear.</p>
+          </div>
+        </div>
+        
+        <div class="carousel-item">
+        <img src="images/teen-oys-clothing2.avif" class="d-block w-100" alt="...">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Teen boys wear</h5>
+            <p><strong>Premium Fabric and Tailored Fits</strong>for boys, available for every occasions</p>
+          </div>
+         </div>
+        </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+      </button>
+
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+      </button>
+
+      </div> 
+    </div>
+
+</section>
+<!-- -------info cards section ----- -->
+  <section class="info-container">
+    <div class="info-card" >
+    <div class="card-img" src="" alt="Card image cap"><i class="fas fa-box"></i> </div>
+
+      <div class="card-body">
+        <h5 class="card-title">Exchange & returns</h5>
+        <p class="card-text">Exchange and returns allowed within 14 days </p>
+      </div>
+    </div>
+
+    <div class="info-card" >
+    <div class="card-img" src="" alt="Card image cap"><i class="fa-solid fa-comment-dots"></i></div>
+
+      <div class="card-body">
+        <h5 class="card-title">Customer Support</h5>
+        <p class="card-text">24/7 chat support available see excepions</p>
+      </div>
+    </div>  
+
+    <div class="info-card" >
+      <div class="card-img" src="" alt="Card image cap"><i class="fas fa-location-dot"></i></div>
+
+      <div class="card-body">
+        <h5 class="card-title">Store location & timings</h5>
+        <p class="card-text">Visit our store see locaion details.</p>
+      </div>
+    </div>
+
+    <div class="info-card" >
+    <div class="card-img" src="" alt="Card image cap"><i class="fa-solid fa-truck-fast"></i></div>
+
+      <div class="card-body">
+        <h5 class="card-title">Shipping & Carriage</h5>
+        <p class="card-text">Delivers locally and across worldwide</p>
+      </div>
+  </div>
+
+</section>
+
+<!-- ----cards by age category ---- -->
+
+<section class="card-grid-container">
+  <div class="card">
+  <div class="img-container"><img src="images/boysshirt4.avif" alt="clothingforteensboys"></div>
+    <div class="card-content">
+        <h2>Boys collection</h2>
+        <p>Get the premium quality teen boys collection, soft breathable fabrics available in different sizes ...</p>
+    </div>
+  <button class="card-btn"><a href="">Show more</a></button>
+  </div>
+
+  <div class="card">
+  <div class="img-container"><img src="/images/girlstops.avif" alt="clothhingforteengirls"></div>
+  <div class="card-content">
+      <h2>Girls collection</h2>
+      <p>Get the premium quality teen girls collection, soft breathable fabrics available in different sizes ...</p>
+  </div>
+  <button class="card-btn"><a href="">Show more</a></button>
+  </div>
+
+  <div class="card">
+  <div class="img-container"><img src="/images/toddlersclothes.avif" alt="toddlersclothing"></div>
+  <div class="card-content">
+      <h2>Toddlers collection</h2>
+      <p>Get the premium quality toddler collection, soft breathable fabrics available in different sizes ...</p>
+  </div>
+  <button class="card-btn"><a href="">Show more</a></button>
+  </div>
+</section>
+<!-- -----------------top seller products -->
+<!-- ==================================product cards==================================== -->
+<section class="product-cards-section">
+
+  <div class="product-content">
+    <h2>Our top sellers</h2>
+    <p>Discover our full range of premium pet products backed with ratings and buyer's reviews</p>
+  </div>
+
+  <div class="carousel-wrapper">
+  <button class="carousel-control prev-btn" type="button">
+  <i class="fa fa-chevron-left"></i>
+  </button>
+
+    <div id="productCardCarousel" class="carousel-container">
+
+
+      <div class="carousel-track">
+
+        <div class="card-row">
+          <div class="card-column">
+            <div class="product-card-content">
+            <div class="product-img"><img src="/images/jackets.avif" alt="leatherjacketstopsellers"></div>
+            <p>Best quality **winter jacket** for boys...</p>
+            <h4>$100.00</h4>
+            <ul class="starlinks"><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star-half-alt"></i></li></ul>
+            <button class="card-btn">Add to cart</button>
+            </div>
+          </div>
+
+          <div class="card-column">
+            <div class="product-card-content">
+            <div class="product-img"><img src="/images/kidssweeter-topseller.avif" alt="kidssweeterwoolen"></div>
+            <p>**Full sleeved t-shirt** for young kids...</p>
+            <h4>$120.00</h4>
+            <ul class="starlinks"><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star-half-alt"></i></li></ul>
+            <button class="card-btn">Add to cart</button>
+            </div>
+          </div>
+
+          <div class="card-column">
+            <div class="product-card-content">
+            <div class="product-img"><img src="/images/boysshirt-topseller.avif" alt="mensofficedressshirt"></div>
+            <p>**Mens office wear** pastel color…</p>
+            <h4>$70.00</h4>
+            <ul class="starlinks"><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star-half-alt"></i></li></ul>
+            <button class="card-btn">Add to cart</button>
+            </div>
+          </div>
+
+          <div class="card-column">
+            <div class="product-card-content">
+            <div class="product-img"><img src="/images/teenwear-topseller.avif" alt="teentopsforsummer"></div>
+            <p>Sylish summer teen **girl's top**...</p>
+            <h4>$70.00</h4>
+            <ul class="starlinks"><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star-half-alt"></i></li></ul>
+            <button class="card-btn">Add to cart</button>
+            </div>
+          </div>
+
+          <div class="card-column">
+            <div class="product-card-content">
+            <div class="product-img"><img src="/images/babyroomper-heroimg.avif" alt="boysjumpsuittoddlerscollection"></div>
+            <p>**Kids roomper** durable and soft...</p>
+            <h4>$70.00</h4>
+            <ul class="starlinks"><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star-half-alt"></i></li></ul>
+            <button class="card-btn">Add to cart</button>
+            </div>
+          </div>
+
+          <div class="card-column">
+            <div class="product-card-content">
+            <div class="product-img"><img src="/images/toddlerparty-topseller.avif" alt="fancybarbiefrauk"></div>
+            <p>fancy **baby frauk** party special...</p>
+            <h4>$70.00</h4>
+            <ul class="starlinks"><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star-half-alt"></i></li></ul>
+            <button class="card-btn">Add to cart</button>
+            </div>
+          </div>
+
+          <div class="card-column">
+            <div class="product-card-content">
+            <div class="product-img"><img src="/images/hineck-topseller.avif" alt="hi-neckulticoloredsweaters"></div>
+            <p>Hi-neck colorful **pack of 3**...</p>
+            <h4>$70.00</h4>
+            <ul class="starlinks"><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star-half-alt"></i></li></ul>
+            <button class="card-btn">Add to cart</button>
+            </div>
+          </div>
+
+          <div class="card-column">
+            <div class="product-card-content">
+            <div class="product-img"><img src="/images/denimjeans-topseller.avif" alt="dualtonedenimjeans"></div>
+            <p>Bleached **Denim for teen boys**...</p>
+            <h4>$70.00</h4>
+            <ul class="starlinks"><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star"></i></li><li><i class="fa fa-star-half-alt"></i></li></ul>
+            <button class="card-btn">Add to cart</button>
+            </div>
+          </div>
+
+        </div><!--card-row closes-->
+
+      </div><!--card-track closes-->
+
+    </div><!--product-carousel closes-->
+
+  <button class="carousel-control next-btn" type="button">
+  <i class="fa fa-chevron-right"></i>
+  </button>
+
+  </div><!--wrapper closes-->
+
+
+
+<button class="product-cta-btn" role="button">See more products</button>
+
+</section>
+</main>
+<!-- ==================================footer==================================== -->
+
+<footer class="bg-dark text-light" data-bs-theme="dark">
+
+<!-- Main footer content (your existing columns) --> 
+  <div class="container py-5">
+    <div class="row gy-4">
+      <div class="col-md-4">
+       <h4 class="mb-3">Toddler wear</h4>
+        <ul class="list-unstyled">
+        <li class="mb-2"><a class="text-light text-decoration-none" href="#">Baby Boy</a></li>
+        <li class="mb-2"><a class="text-light text-decoration-none" href="#">Baby Girl</a></li>
+        <li class="mb-2"><a class="text-light text-decoration-none" href="#">Winter Special</a></li>
+        <li class="mb-2"><a class="text-light text-decoration-none" href="#">Summer Special</a></li>
+        </ul>
+      </div>
+
+    <div class="col-md-4">
+    <h4 class="mb-3">Teen Fashion</h4>
+      <ul class="list-unstyled">
+      <li class="mb-2"><a class="text-light text-decoration-none" href="#">Casual Wear</a></li>
+      <li class="mb-2"><a class="text-light text-decoration-none" href="#">Party Wear</a></li>
+      <li class="mb-2"><a class="text-light text-decoration-none" href="#">Summer Special</a></li>
+      <li class="mb-2"><a class="text-light text-decoration-none" href="#">Winter Special</a></li>
+      </ul>
+    </div>
+
+    <div class="col-md-4">
+      <h4 class="text-warning mb-3">Subscribe for latest arrivals</h4>
+      <p class="text-white">Get to know the fashion updates and latest kids and teen arrivals. Subscribe now.</p>
+      <form class="d-flex gap-2" role="search">
+      <input class="form-control form-control-sm" id="input-box" type="email" placeholder="type your email">
+      <button class="btn btn-sm btn-outline-warning" type="submit" id="search-btn">Subscribe</button>
+      </form>
+    </div>
+    
+   </div>
+  </div>
+<!-- Secondary quick-links bar -->
+  <div class="w-100 border-bottom" style="background: #121212;">
+  <div class="container"> <!-- keeps same width as main content -->
+  <div class="d-flex justify-content-between align-items-center py-2 flex-wrap ">
+  <div class="d-flex align-items-center">
+  <img src="images/seowebsitelogo.png" alt="smartwear-brand-logo-for-secondary-nav" width="50" height="40" class="pe-2 d-inline-block align-text-top">
+  <a href="" class="navbar-brand text-small">Smartwear</a>
+  </div>
+  <!-- Left: quick links (horizontal) -->
+  <nav aria-label="Quick links">
+  <ul class="nav small">
+  <li class="nav-item"><a class="nav-link text-secondary px-3" href="#">About</a></li>
+  <li class="nav-item"><a class="nav-link text-secondary px-3" href="#">Shipping</a></li>
+  <li class="nav-item"><a class="nav-link text-secondary px-3" href="#">Returns</a></li>
+  <li class="nav-item"><a class="nav-link text-secondary px-3" href="#">Contact</a></li>
+  <li class="nav-item"><a class="nav-link text-secondary px-3" href="#">FAQs</a></li>
+  </ul>
+  </nav>
+
+  <!-- Right: social icons -->
+  <div class="d-flex align-items-center gap-2" aria-label="Social links">
+  <a class="text-secondary d-inline-flex align-items-center justify-content-center p-2 rounded" href="#" aria-label="Facebook">
+  <i class="bi bi-facebook" style="font-size:1.1rem"></i>
+  </a>
+  <a class="text-secondary d-inline-flex align-items-center justify-content-center p-2 rounded" href="#" aria-label="Instagram">
+  <i class="bi bi-instagram" style="font-size:1.1rem"></i>
+  </a>
+  <a class="text-secondary d-inline-flex align-items-center justify-content-center p-2 rounded" href="#" aria-label="Twitter">
+  <i class="bi bi-twitter" style="font-size:1.1rem"></i>
+  </a>
+  </div>
+  </div>
+  </div>
+  </div>
+
+
+<!-- Copyright bar -->
+  <div class="bg-body-tertiary text-center text-white py-3" data-bs-theme="dark">
+  © 2024 Smartwear. All rights reserved.
+  </div>
+</footer>
+
+
+
+
+</body>
+</html>
